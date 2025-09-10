@@ -9,7 +9,7 @@
 
         <!-- Form Upload -->
         <form 
-            action="{{ route('products.store') }}" 
+            action="{{ route('admin.products.store') }}" 
             method="POST" 
             enctype="multipart/form-data"
             class="w-full max-w-md space-y-6 bg-white p-6 rounded-xl shadow-md border border-gray-200">

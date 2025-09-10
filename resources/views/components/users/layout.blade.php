@@ -15,7 +15,7 @@
         <h2 class="text-xl font-bold text-gray-800 mb-6">Navigasi Toko</h2>
         <nav class="space-y-2">
             <!-- Home -->
-            <a href="/home" class="flex items-center p-3 rounded-lg hover:bg-orange-50 text-gray-700 hover:text-orange-500 transition-colors">
+            <a href="/" class="flex items-center p-3 rounded-lg hover:bg-orange-50 text-gray-700 hover:text-orange-500 transition-colors">
                 <i class="fas fa-home w-5 h-5 mr-3"></i>
                 <span>Halaman Utama</span>
             </a>
@@ -40,7 +40,7 @@
             </a>
 
             <!-- Dashboard -->
-            <a href="/dashboard" class="flex items-center p-3 rounded-lg hover:bg-orange-50 text-gray-700 hover:text-orange-500 transition-colors">
+            <a href="{{ route('users.dashboard') }}" class="flex items-center p-3 rounded-lg hover:bg-orange-50 text-gray-700 hover:text-orange-500 transition-colors">
                 <i class="fas fa-user-circle w-5 h-5 mr-3"></i>
                 <span>Dasbor Pengguna</span>
             </a>

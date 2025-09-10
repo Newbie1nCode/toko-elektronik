@@ -7,7 +7,7 @@
                     <h1 class="text-3xl font-bold text-gray-900">🛒 My Shopping Cart</h1>
                     <p class="text-gray-600 mt-2">Review your items and proceed to checkout</p>
                 </div>
-                <a href="{{ route('products.index') }}" class="flex items-center text-indigo-600 hover:text-indigo-800 transition-colors">
+                <a href="{{ route('users.products.index') }}" class="flex items-center text-indigo-600 hover:text-indigo-800 transition-colors">
                     <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                     </svg>
@@ -52,7 +52,7 @@
                                     
                                     <div class="flex flex-col items-end justify-between">
                                         <p class="text-lg font-bold text-indigo-700">Rp {{ number_format($item['price'] * $item['quantity'],0,',','.') }}</p>
-                                        <form action="{{ route('cart.remove', $item['product_id']) }}" method="POST">
+                                        <form action="{{ route('cart.remove',['product' => $item['product_id']]) }}" method="POST">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="flex items-center text-sm text-red-500 hover:text-red-700 transition-colors mt-3">
@@ -71,7 +71,7 @@
                                     </svg>
                                     <h3 class="mt-4 text-xl font-semibold text-gray-700">Your cart is empty</h3>
                                     <p class="mt-2 text-gray-500">Add some products to your cart to continue shopping</p>
-                                    <a href="{{ route('products.index') }}" class="inline-block mt-6 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition-colors duration-200">
+                                    <a href="{{ route('users.products.index') }}" class="inline-block mt-6 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition-colors duration-200">
                                         Browse Products
                                     </a>
                                 </div>

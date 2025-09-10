@@ -8,7 +8,7 @@
 
         <!-- Form Section -->
         <div class="p-6">
-            <form action="{{ route('products.update', $product->id) }}" method="POST" enctype="multipart/form-data">
+            <form action="{{ route('admin.products.update', $product->id) }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
 
@@ -96,7 +96,7 @@
 
                 <!-- Tombol Submit -->
                 <div class="flex justify-end pt-4 border-t border-gray-100">
-                    <a href="{{ route('products.index') }}" 
+                    <a href="{{ route('admin.products.index') }}" 
                        class="mr-3 px-5 py-2.5 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition">
                         Batal
                     </a>

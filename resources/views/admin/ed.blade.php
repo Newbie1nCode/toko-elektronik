@@ -2,7 +2,7 @@
     <div class="p-6 max-w-6xl mx-auto">
         <div class="flex justify-between items-center mb-6">
             <h1 class="text-2xl font-extrabold text-gray-800">Daftar Produk</h1>
-            <a href="{{ route('products.create') }}" 
+            <a href="{{ route('admin.products.create') }}" 
                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow transition">
                 + Tambah Produk
             </a>
@@ -42,11 +42,11 @@
                                 </span>
                             </td>
                             <td class="px-4 py-4 text-center">
-                                <a href="{{ route('products.edit', $product->id) }}" 
+                                <a href="{{ route('admin.products.edit', $product->id) }}" 
                                    class="inline-block mx-1 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded text-xs font-medium transition">
                                     Edit
                                 </a>
-                                <form action="{{ route('products.destroy', $product->id) }}" method="POST" class="inline-block mx-1"
+                                <form action="{{ route('admin.products.destroy', $product->id) }}" method="POST" class="inline-block mx-1"
                                       onsubmit="return confirm('Yakin ingin menghapus {{ $product->name }}?')">
                                     @csrf @method('DELETE')
                                     <button type="submit" 
@@ -59,7 +59,7 @@
                     @empty
                         <tr>
                             <td colspan="5" class="px-4 py-8 text-center text-gray-500 italic">
-                                📭 Belum ada produk. <a href="{{ route('products.create') }}" class="text-blue-600 underline">Tambah sekarang</a>.
+                                📭 Belum ada produk. <a href="{{ route('admin.products.create') }}" class="text-blue-600 underline">Tambah sekarang</a>.
                             </td>
                         </tr>
                     @endforelse

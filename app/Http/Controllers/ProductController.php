@@ -41,7 +41,7 @@ class ProductController extends Controller
     }
 
     // Tabel produk admin
-    public function index()
+    public function ed()
     {
         $products = Product::latest()->get();
         return view('admin.ed', compact('products'));
@@ -52,6 +52,11 @@ class ProductController extends Controller
     {
         $product = Product::findOrFail($id);
         return view('admin.edit', compact('product'));
+    }
+
+    public function index(){
+        $products = Product::latest()->get();
+        return view(('admin.ed'), compact ('products'));
     }
 
     public function update(Request $request, $id)

@@ -8,18 +8,19 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
             <!-- Profile Card -->
-            <div class="lg:col-span-1">
+            <!-- Profile Card -->
+        <div class="lg:col-span-1">
                 <div class="bg-white rounded-2xl shadow-lg p-6 text-center">
-                    <div class="w-24 h-24 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-user text-white text-3xl"></i>
-                    </div>
-                    <h2 class="text-xl font-bold text-gray-800">John Doe</h2>
-                    <p class="text-gray-500 mb-4">john.doe@example.com</p>
-                    <a href="#" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors">
-                        <i class="fas fa-cog mr-2"></i> Edit Profil
-                    </a>
+                <div class="w-24 h-24 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-user text-white text-3xl"></i>
                 </div>
+                <h2 class="text-xl font-bold text-gray-800">{{ $user->name }}</h2>
+                <p class="text-gray-500 mb-4">{{ $user->email }}</p>
+                {{-- <a href="{{ route('profile.edit') }}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                <i class="fas fa-cog mr-2"></i> Edit Profil
+                </a> --}}
             </div>
+        </div>
 
             <!-- Stats Cards -->
             <div class="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6">

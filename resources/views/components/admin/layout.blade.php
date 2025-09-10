@@ -28,7 +28,7 @@
                 <span>Dashboard</span>
             </a>
 
-            <a href="{{ route('admin.upload') }}" class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-800 font-medium">
+            <a href="{{ route('admin.products.create') }}" class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-800 font-medium">
                 <i class="fas fa-cloud-upload-alt text-indigo-600"></i>
                 <span>Upload</span>
             </a>
@@ -36,6 +36,10 @@
             <a href="{{ route('admin.ed') }}" class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-800 font-medium">
                 <i class="fas fa-edit text-indigo-600"></i>
                 <span>Edit-Delete</span>
+            </a>
+            <a href="{{ route('admin.orders.index') }}" class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-800 font-medium">
+                <i class="fas fa-shopping-cart text-indigo-600"></i>
+                <span>Orders</span>
             </a>
         </nav>
 
