@@ -19,7 +19,7 @@
                 <p class="text-gray-600 mt-2">Masukan Email dan Password Anda Dengan Benar!</p>
             </div>
             
-            <form method="POST" action="{{ route('login') }}" class="space-y-6">
+            <form method="POST" action="{{ route('admin.login.submit') }}" class="space-y-6">
                 @csrf
                 <div>
                     <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>

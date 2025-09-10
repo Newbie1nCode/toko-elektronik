@@ -10,7 +10,7 @@ class AdminLoginController extends Controller
 {
     public function showLoginForm()
     {
-        return view('auth.admin.login');
+        return view('auth.admin.login'); 
     }
 
     public function login(Request $request)
@@ -22,7 +22,15 @@ class AdminLoginController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->intended('/dashboard'); // setelah login masuk dashboard
+
+            if (Auth::user()->role === 'admin') {
+                return redirect()->route('admin.dashboard');
+            }
+
+            Auth::logout();
+            return back()->withErrors([
+                'email' => 'Akun ini bukan admin!',
+            ]);
         }
 
         return back()->withErrors([
@@ -32,10 +40,10 @@ class AdminLoginController extends Controller
 
     public function logout(Request $request)
     {
-        Auth::logout(); // keluarin user
+        Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/login'); // balik ke halaman login
+        return redirect()->route('admin.login');
     }
 }

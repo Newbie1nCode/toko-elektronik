@@ -19,7 +19,7 @@
             </div>
         @endif
 
-        <form action="{{ route('register') }}" method="POST">
+        <form action="{{ route('users.register') }}" method="POST">
             @csrf
             <label class="block mb-2">Nama</label>
             <input type="text" name="name" value="{{ old('name') }}" class="w-full mb-3 px-3 py-2 border rounded" required>
@@ -37,7 +37,7 @@
         </form>
 
         <p class="mt-4 text-sm text-center">
-            Sudah punya akun? <a href="{{ route('login') }}" class="text-blue-600">Login</a>
+            Sudah punya akun? <a href="{{ route('users.login') }}" class="text-blue-600">Login</a>
         </p>
     </div>
 </body>

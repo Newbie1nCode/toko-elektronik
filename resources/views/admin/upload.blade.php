@@ -1,4 +1,4 @@
-<x-layout>
+<x-admin.layout>
     <div class="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-6">
 
         <!-- Header -->
@@ -9,7 +9,7 @@
 
         <!-- Form Upload -->
         <form 
-            action="{{ route('upload.product') }}" 
+            action="{{ route('products.store') }}" 
             method="POST" 
             enctype="multipart/form-data"
             class="w-full max-w-md space-y-6 bg-white p-6 rounded-xl shadow-md border border-gray-200">
@@ -128,4 +128,4 @@
             }
         });
     </script>
-</x-layout>
+</x-admin.layout>

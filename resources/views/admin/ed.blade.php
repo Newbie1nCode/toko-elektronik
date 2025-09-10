@@ -1,4 +1,4 @@
-<x-layout>
+<x-admin.layout>
     <div class="p-6 max-w-6xl mx-auto">
         <div class="flex justify-between items-center mb-6">
             <h1 class="text-2xl font-extrabold text-gray-800">Daftar Produk</h1>
@@ -67,4 +67,4 @@
             </table>
         </div>
     </div>
-</x-layout>
+</x-admin.layout>

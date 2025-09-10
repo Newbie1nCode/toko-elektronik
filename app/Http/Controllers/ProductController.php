@@ -8,25 +8,26 @@ use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
-    // tampilkan form upload
+    // --- Admin ---
+
+    // Form upload admin
     public function create()
     {
         return view('admin.upload');
     }
 
-    // simpan produk
+    // Simpan produk admin
     public function store(Request $request)
     {
         $request->validate([
-            'image' => 'required|image|mimes:jpg,jpeg,png|max:5120', // max 5MB
+            'image' => 'required|image|mimes:jpg,jpeg,png|max:5120',
             'name' => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
             'stock' => 'required|numeric|min:0',
-
         ]);
 
         $file = $request->file('image');
-        $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+        $filename = time().'_'.uniqid().'.'.$file->getClientOriginalExtension();
         $path = $file->storeAs('products', $filename, 'public');
 
         Product::create([
@@ -36,42 +37,36 @@ class ProductController extends Controller
             'stock' => $request->stock,
         ]);
 
-        return redirect()->route('products.index')->with('success', 'Produk berhasil diupload!');
+        return redirect()->route('admin.products.index')->with('success', 'Produk berhasil diupload!');
     }
 
-    // tampilkan semua produk di tabel
+    // Tabel produk admin
     public function index()
     {
         $products = Product::latest()->get();
         return view('admin.ed', compact('products'));
     }
 
-    // hapus produk
-    public function destroy($id)
+    // Edit produk admin
+    public function edit($id)
     {
         $product = Product::findOrFail($id);
-        Storage::disk('public')->delete($product->image_path);
-        $product->delete();
+        return view('admin.edit', compact('product'));
+    }
 
-        return redirect()->route('products.index')->with('success', 'Produk berhasil dihapus!');
-    }
-    public function edit($id){
-        $product= Product::findOrFail($id);
-        return view('admin.edit',compact('product'));
-    }
-    public function update(Request $request, $id){
+    public function update(Request $request, $id)
+    {
         $request->validate([
             'name' => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
             'stock' => 'required|numeric|min:0',
-
         ]);
+
         $product = Product::findOrFail($id);
 
         if ($request->hasFile('image')) {
-            # code...
-            $imagePath = $request->file('image')->store('products','public');
-            $product->image = $imagePath;
+            Storage::disk('public')->delete($product->image_path);
+            $product->image_path = $request->file('image')->store('products','public');
         }
 
         $product->name = $request->name;
@@ -79,6 +74,35 @@ class ProductController extends Controller
         $product->stock = $request->stock;
         $product->save();
 
-        return redirect()->route('products.index')->with('succes','product berhasil di edit!!');
+        return redirect()->route('admin.products.index')->with('success','Produk berhasil diupdate!');
+    }
+
+    public function destroy($id)
+    {
+        $product = Product::findOrFail($id);
+        Storage::disk('public')->delete($product->image_path);
+        $product->delete();
+
+        return redirect()->route('admin.products.index')->with('success','Produk berhasil dihapus!');
+    }
+
+    // --- Frontend user ---
+
+    public function showHome()
+    {
+        $products = Product::latest()->get();
+        return view('users.home', compact('products'));
+    }
+
+    public function showProduct()
+    {
+        $products = Product::all();
+        return view('users.products', compact('products'));
+    }
+
+    public function showDetail($id)
+    {
+        $product = Product::findOrFail($id);
+        return view('users.product-detail', compact('product'));
     }
 }

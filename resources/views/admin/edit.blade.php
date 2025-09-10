@@ -1,4 +1,4 @@
-<x-layout>
+<x-admin.layout>
     <div class="max-w-lg mx-auto bg-white shadow-lg rounded-xl overflow-hidden border border-gray-100">
         <!-- Header Section -->
         <div class="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-5">
@@ -108,4 +108,4 @@
             </form>
         </div>
     </div>
-</x-layout>
+</x-admin.layout>

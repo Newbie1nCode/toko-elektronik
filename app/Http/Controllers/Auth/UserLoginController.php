@@ -4,39 +4,58 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminaye\Support\Facades\Auth;
+use Illuminate\Support\Facades\Auth;
 
 class UserLoginController extends Controller
 {
-    //
-    public function showLoginForm(){
+    // Tampilkan form login user
+    public function showLoginForm()
+    {
         return view('auth.users.login');
     }
-    public function login(Request $request){
-        $credetials = $request->validate([
+
+    // Proses login user
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
             'email' => 'required|email',
             'password' => 'required|string',
         ]);
 
-        $attempt = Auth::attempt([
-            'email' => $credetials['email'],
-            'password' => $credetials['password'],
-            'role' => 'user'
+        // Coba login
+        if (Auth::attempt([
+            'email' => $credentials['email'],
+            'password' => $credentials['password'],
+        ], $request->boolean('remember'))) {
 
-        ], $request->boolean('remember'));
+            $user = auth()->user();
 
-        if($attempt){
+            // Cek role harus 'user'
+            if ($user->role !== 'user') {
+                Auth::logout();
+                return back()->withErrors([
+                    'email' => 'Login gagal, ini bukan akun user'
+                ])->withInput();
+            }
+
+            // Regenerate session dan redirect ke home
             $request->session()->regenerate();
             return redirect()->intended(route('user.home'));
         }
+
+        // Jika gagal
         return back()->withErrors([
-            'email' => 'Login Gagal, Periksa Email/Password atau pastikan ini akun user'
+            'email' => 'Login gagal, periksa email/password'
         ])->withInput();
     }
-    public function logout(Request $request){
+
+    // Logout user
+    public function logout(Request $request)
+    {
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('login');
+
+        return redirect()->route('users.login');
     }
 }
